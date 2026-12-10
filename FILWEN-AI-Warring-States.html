@@ -1,0 +1,482 @@
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1420"><title>FILWEN — AI Warring States</title><style>:root{color-scheme:dark;--bg:#0c1420;--panel:#131f2d;--line:#263646;--muted:#8b9cad;--text:#e0e7ed;--gold:#cfb578;--green:#87c1a6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% 0%,#1b2c3a55,transparent 55%),var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}button,select,input{font:inherit}button,select,input{border:1px solid #334456;border-radius:5px;background:#192736;color:var(--text);padding:8px 12px}button{cursor:pointer;transition:background .15s}button:hover{background:#2a3c4d}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--gold);color:#15202c;border-color:var(--gold);font-weight:600}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}header{height:96px;max-width:1536px;margin:auto;padding:0 4%;display:flex;align-items:center;gap:30px;border-bottom:1px solid var(--line)}.brand{color:var(--text);text-decoration:none;display:flex;align-items:center;gap:13px;font:18px Georgia,serif}.brand small{display:block;font:8px system-ui;letter-spacing:2.1px;color:var(--muted);margin-top:8px}.brand-symbol{font:italic 49px Georgia;color:#b5c4d2;position:relative}.brand-symbol span{position:absolute;right:-10px;top:0;font:16px Georgia;color:var(--gold)}.version{font-size:10px;letter-spacing:1.8px;color:var(--muted);border-left:1px solid var(--line);padding-left:26px}.live{margin-left:auto;color:var(--green);font-size:10px;letter-spacing:1.8px}.live i{display:inline-block;background:var(--green);width:6px;height:6px;border-radius:100%;margin-right:8px}main{max-width:1440px;margin:auto;padding:0 32px}.intro{display:flex;justify-content:space-between;align-items:center;padding:42px 0 30px}.eyebrow{font-size:9px;letter-spacing:2.2px;color:var(--gold);margin:0 0 8px}h1{font:40px/1.2 Georgia,serif;margin:0;color:#f3f0e9;letter-spacing:-.8px}h1 span{display:block;font:15px system-ui;letter-spacing:3px;color:#b4c1cd;margin-top:15px}.subtitle{color:var(--muted);font-size:12px;margin:12px 0 0}.calendar{text-align:right;border-right:2px solid var(--gold);padding-right:20px}.calendar span{font:33px Georgia;display:block;color:var(--gold)}.calendar small{font-size:10px;letter-spacing:2px;color:var(--muted)}.toolbar{border:1px solid var(--line);border-radius:7px;background:#14202dc7;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px;flex-wrap:wrap}.transport,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar button,.toolbar select{font-size:11px;padding:7px 10px}.toolbar label{font-size:10px;color:var(--muted)}.seed-label input{width:75px;font-size:11px;padding:7px}.toolbar label select{margin-left:5px}#message{min-height:25px;color:var(--gold);font-size:12px;padding:3px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.metrics article{border:1px solid var(--line);border-radius:7px;background:linear-gradient(120deg,#192736,#121e2a);padding:19px 21px}.metrics article>span{font-size:11px;color:#c1ccd6;display:block}.metrics article>span small{font-size:8px;letter-spacing:1px;margin-left:7px;color:var(--muted)}.metrics strong{display:inline-block;font:31px Georgia;margin-top:12px;letter-spacing:.5px}.metrics em{font-size:9px;font-style:normal;color:var(--muted);margin-left:9px}.metrics article>small{display:block;font-size:9px;color:var(--muted);margin-top:9px}.metrics strong.good{font:17px system-ui;letter-spacing:1px;margin-top:22px;color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px}.panel{background:linear-gradient(145deg,#152231,#111d29);border:1px solid var(--line);border-radius:8px;padding:23px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}h2{font-size:17px;font-weight:500;margin:0}h2 small,h3 small{font-weight:400;font-size:10px;color:var(--muted);margin-left:8px}.badge{font-size:8px;letter-spacing:1px;background:#1a2b38;color:#a9b9c6;border:1px solid #324352;padding:4px 7px;border-radius:3px;white-space:nowrap}.nation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.nation-card{position:relative;text-align:left;padding:13px 11px;background:#101b27;min-width:0;border-color:#2b3947;border-top:2px solid var(--nation)}.nation-card.selected{background:#24333f;border-color:var(--nation)}.nation-name{font-size:10px;letter-spacing:1px;color:var(--nation);font-weight:700}.nation-card .status{float:right;font-size:9px;color:var(--muted)}.nation-card strong{display:block;font:21px Georgia;margin:12px 0 2px;color:#e7e9e8}.nation-card small{font-size:8px;color:var(--muted)}.nation-card .card-line{margin-top:7px;display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.nation-card .meter{margin-top:6px}.chart-heading{display:flex;justify-content:space-between;align-items:center;margin-top:28px}h3{font-size:12px;font-weight:500;margin:0}.chart-heading>span{color:var(--muted);font-size:9px}#chart{height:180px;margin-top:12px}#chart svg{display:block;width:100%;height:100%}.chart-key{display:flex;gap:14px;flex-wrap:wrap;font-size:8px;color:var(--muted);margin-top:8px}.chart-key i{width:6px;height:6px;display:inline-block;margin-right:4px;border-radius:50%}.market-row{padding:16px 0;border-bottom:1px solid var(--line)}.market-top{display:flex;justify-content:space-between;align-items:center}.market-top strong{font-size:12px;font-weight:500}.market-top span{font-size:9px;color:var(--muted)}.market-price{font:23px Georgia;margin-top:5px}.market-price small{font:8px system-ui;color:var(--muted);margin-left:8px}.market-volume{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:5px}.neutral{border-bottom:1px solid var(--line);padding:14px 0}.neutral p{display:flex;justify-content:space-between;font-size:10px;margin:7px 0;color:var(--muted)}.neutral p span{color:var(--text)}.neutral>small{font-size:9px;color:#758b9b;display:block;margin-top:15px}.energy{padding-top:17px;font-size:10px;color:var(--muted)}.energy strong{float:right;color:var(--green);font-weight:400}.meter{height:3px;background:#263545;overflow:hidden;border-radius:3px}.meter i{height:100%;display:block;background:var(--green)}.energy .meter{margin-top:12px}.detail-panel,.chronicle-panel{margin-top:20px}.detail-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:18px 0}.detail-stats small{color:var(--muted);font-size:9px;display:block}.detail-stats strong{font:19px Georgia;font-weight:400}.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-top:22px}.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:11px;color:var(--muted);padding:10px 0}.tabs button.active{color:var(--gold);border-bottom-color:var(--gold)}#detail-content{font-size:11px;padding-top:15px;overflow:auto;max-height:350px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:10px;white-space:nowrap}th{text-align:left;font-weight:400;color:var(--muted);font-size:9px;padding:10px;background:#182633}td{padding:9px 10px;border-bottom:1px solid #26364690}td.good{color:var(--green)}.muted{color:var(--muted)}.journal-summary{font-size:11px;color:var(--muted);margin:0 0 12px}.chronicle-entry{display:grid;grid-template-columns:90px 90px 1fr;gap:15px;padding:10px 0;border-bottom:1px solid #26364690;font-size:11px}.chronicle-entry time{color:var(--gold);font-size:10px}.chronicle-entry b{font-size:9px;font-weight:500;color:var(--muted)}#chronicle{max-height:290px;overflow:auto}.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:11px}.genome{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:9px}.genome b{color:var(--text);font-weight:400;margin-left:5px}footer{display:flex;justify-content:space-between;gap:15px;font-size:9px;color:#60788b;padding:30px 0 35px;letter-spacing:.5px}.bad{color:#e19b8d!important}@media(min-width:1500px){main{padding:0 24px}}@media(max-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) 240px}.nation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics article{padding:15px}.metrics article>span small{display:block;margin:5px 0}.version{display:none}.metrics strong{font-size:25px}}@media(max-width:760px){header{height:75px;padding:0 20px}.live{font-size:8px}main{padding:0 16px}.intro{padding:28px 0;gap:16px}h1{font-size:28px}h1 span{font-size:12px;letter-spacing:1px}.subtitle{font-size:10px;max-width:240px}.eyebrow{font-size:8px;letter-spacing:1.2px}.calendar{padding-right:10px;min-width:92px}.calendar span{font-size:22px}.calendar small{font-size:8px;letter-spacing:.5px}.metrics{grid-template-columns:repeat(2,1fr);gap:9px}.workspace{grid-template-columns:1fr}.nation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:17px}.market-panel #markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.detail-stats{grid-template-columns:repeat(3,1fr)}.chronicle-entry{grid-template-columns:65px 70px 1fr;gap:8px;font-size:10px}.badge{white-space:normal;font-size:7px;max-width:110px}h2{font-size:15px}.transport,.tools{gap:7px}.toolbar{padding:10px}.toolbar button{font-size:10px;padding:7px 8px}footer{flex-direction:column;font-size:8px;gap:4px}}@media(max-width:390px){.nation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar span{font-size:20px}h1{font-size:24px}.metrics strong{font-size:24px}.metrics strong.good{font-size:14px}.tabs{gap:14px}.tabs button{font-size:10px}.panel-heading h2 small{display:block;margin-left:0}.brand{font-size:16px}}
+</style></head><body>
+<header><a class="brand" href="#"><span class="brand-symbol" aria-hidden="true">F<span>✦</span></span><span>F I L W E N<small>WORLDS & INTELLIGENCE</small></span></a><span class="version">v0.1.1 / THE FIRST LIVING WORLD</span><span class="live"><i></i> OBSERVER MODE</span></header>
+<main><section class="intro"><div><p class="eyebrow">THE AGE OF INTELLIGENCE · 2080—2180</p><h1>AI Warring States<span>知性が、歴史をつくる。</span></h1><p class="subtitle">七つの国家。ひとつの経済圏。未来は、まだ決まっていない。</p></div><div class="calendar"><span id="date">2080 Q1</span><small id="elapsed">YEAR 000 / 100</small></div></section>
+<section class="toolbar" aria-label="Simulation controls"><div class="transport"><button id="play" class="primary">▶ 再生 / Play</button><button id="step">1四半期進む</button><label>速度 <select id="speed"><option value="900">1×</option><option value="200">4×</option><option value="20">20×</option></select></label></div><div class="tools"><label class="seed-label">SEED <input id="seed" type="number" value="2080" min="0" max="4294967295" aria-label="Random seed"></label><button id="reset">リセット</button><button id="save">保存</button><button id="load">復元</button><button id="export">Export JSON</button><button id="import">Import</button><input id="file" type="file" accept=".json,application/json" hidden></div></section>
+<div id="message" role="status" aria-live="polite">起動しています… この表示のままなら、下のエラー表示を確認してください。</div><noscript><p>JavaScriptが無効になっています。ブラウザーでJavaScriptを有効にして開いてください。</p></noscript>
+<section class="metrics" aria-label="World metrics"><article><span>国家総資産 <small>NATIONAL ASSETS</small></span><strong id="assets">7,520</strong><em>B C</em><small id="world-equity"></small></article><article><span>国家現金 <small>NATIONAL CASH</small></span><strong id="cash">1,475</strong><em>B C</em><small>有限の資金が世界を循環する</small></article><article><span>計算供給 <small>COMPUTE OUTPUT</small></span><strong id="compute">—</strong><em>CU / Q</em><small id="compute-sales"></small></article><article><span>会計監査 <small>LEDGER AUDIT</small></span><strong id="audit" class="good">✓ BALANCED</strong><small id="audit-detail">Opening balance sheets verified</small></article></section>
+<div class="workspace"><section class="panel world-panel"><div class="panel-heading"><div><p class="eyebrow">THE SEVEN SOVEREIGNS</p><h2>国家の現在 <small>Nation overview</small></h2></div><span class="badge">自律判断 · AUTONOMOUS</span></div><div id="nations" class="nation-grid"></div><div class="chart-heading"><h3>資産の推移 <small>Assets over time</small></h3><span>実測値 / B C</span></div><div id="chart" aria-label="National assets history"></div><div class="chart-key" id="chart-key"></div></section>
+<aside class="panel market-panel"><div class="panel-heading"><div><p class="eyebrow">THE FLOW OF VALUE</p><h2>市場 <small>Markets</small></h2></div></div><div id="markets"></div><div class="neutral"><p>中立経済 <span id="neutral-cash"></span></p><p>信用基金 <span id="credit-cash"></span></p><small>供給・需要・資金制約から成立した価格。<br>取引なしの期は参照価格を表示。</small></div><div class="energy"><span>エネルギー充足率</span><strong id="energy-rate">—</strong><div class="meter"><i id="energy-meter"></i></div></div></aside></div>
+<section class="panel detail-panel"><div class="panel-heading"><div><p class="eyebrow">INSIDE A SOVEREIGN MIND</p><h2 id="detail-title">国家詳細</h2></div><span id="detail-status" class="badge"></span></div><div id="detail"></div><div class="tabs" role="tablist" aria-label="Nation detail"><button class="active" id="tab-decisions" role="tab" aria-selected="true">意思決定 / Decisions</button><button id="tab-ledger" role="tab" aria-selected="false">仕訳 / Ledger</button><button id="tab-projects" role="tab" aria-selected="false">設備・研究 / Projects</button></div><div id="detail-content"></div></section>
+<section class="panel chronicle-panel"><div class="panel-heading"><div><p class="eyebrow">AN UNWRITTEN HISTORY</p><h2>世界年代記 <small>World chronicle</small></h2></div><span id="event-count" class="badge">0 EVENTS</span></div><div id="chronicle"></div></section>
+<footer><span>FILWEN · Love for possible worlds.</span><span>Quarterly simulation · Seeded research · Finite money · No scripted outcomes</span></footer></main><script id="filwen-diagnostics">window.addEventListener('error',function(event){var box=document.getElementById('message');if(box){box.textContent='起動・実行エラー: '+event.message;box.classList.add('bad');}});window.addEventListener('unhandledrejection',function(event){var box=document.getElementById('message');if(box){box.textContent='起動・実行エラー: '+String(event.reason);box.classList.add('bad');}});</script><script id="filwen-app">(function(){'use strict';
+const modules = {};
+modules.util=(()=>{
+const EPS=1e-6;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const round=x=>Math.round(x*1e8)/1e8;
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const sorted=xs=>[...xs].sort((a,b)=>a.id.localeCompare(b.id));
+const copy=x=>structuredClone(x);
+function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x);}
+function hash(x){const s=canonical(x);let a=2166136261,b=2246822519;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b^s.charCodeAt(i),3266489917);}return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');}
+const date=t=>`${2080+Math.floor(t/4)} Q${t%4+1}`;
+
+return {EPS,clamp,round,sum,sorted,copy,canonical,hash,date};})();
+modules.rng=(()=>{
+// Stateless, event-keyed randomness; never call Math.random in the engine.
+function random(seed,turn,entity,event){let h=2166136261;for(const c of `${seed}|${turn}|${entity}|${event}`)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return (h>>>0)/4294967296;}
+
+return {random};})();
+modules.ledger=(()=>{
+const {round,EPS,sum}=modules.util;
+function entity(id,cash=0,equipment=0,other=0,debt=0,equity=cash+equipment+other-debt){return {id,accounts:{cash,equipment,other,inventory:0,cip:0,receivable:0,interestReceivable:0,debt:-debt,arrears:0,capital:-equity,revenue:0,expense:0},inventory:{II:{quantity:0,cost:0},III:{quantity:0,cost:0}}};}
+const cash=e=>e.accounts.cash;
+const debt=e=>-e.accounts.debt;
+const arrears=e=>-e.accounts.arrears;
+const assets=e=>sum(['cash','equipment','other','inventory','cip','receivable','interestReceivable'].map(k=>e.accounts[k]));
+const equity=e=>-e.accounts.capital-e.accounts.revenue-e.accounts.expense;
+function post(w,memo,entries){if(!entries.length)return;const groups={};for(const x of entries){if(!w.entities[x.entity]||!Number.isFinite(x.amount))throw Error('Invalid journal entry');groups[x.entity]=(groups[x.entity]||0)+x.amount;}for(const [id,v] of Object.entries(groups))if(Math.abs(v)>EPS)throw Error(`Unbalanced transaction ${memo}: ${id} ${v}`);
+const normalized=entries.map(x=>({...x,amount:round(x.amount)}));for(const x of normalized){const a=w.entities[x.entity].accounts;if(!(x.account in a))throw Error(`Unknown account ${x.account}`);a[x.account]=round(a[x.account]+x.amount);}
+w.ledger.push({id:`T${w.turn}-${w.ledger.length}`,turn:w.turn,memo,counterparties:Object.keys(groups).sort(),entries:normalized});}
+function transfer(w,from,to,amount,buyerAccount='expense',sellerAccount='revenue',memo='payment'){amount=round(amount);if(amount<=0)return 0;if(from===to)return 0;if(amount>cash(w.entities[from])+EPS)throw Error(`Cash overdraw ${from} ${memo}`);post(w,memo,[{entity:from,account:buyerAccount,amount},{entity:from,account:'cash',amount:-amount},{entity:to,account:'cash',amount},{entity:to,account:sellerAccount,amount:-amount}]);return amount;}
+function expense(w,id,amount,memo){return transfer(w,id,'NEUTRAL',Math.min(amount,cash(w.entities[id])),'expense','revenue',memo);}
+function balance(e){return sum(Object.values(e.accounts));}
+
+return {entity,cash,debt,arrears,assets,equity,post,transfer,expense,balance};})();
+modules.market=(()=>{
+const {sum,round,EPS}=modules.util;
+const tick=p=>Math.max(.000001,Math.round(p*1e6)/1e6);
+function allocate(orders,volume){const result={};let remaining=volume;const levels=[...new Set(orders.map(o=>o.price))];for(const level of levels){const group=orders.filter(o=>o.price===level).sort((a,b)=>a.id.localeCompare(b.id));const q=sum(group.map(o=>o.quantity));const take=Math.min(q,remaining);let assigned=0;for(let i=0;i<group.length;i++){const n=i===group.length-1?round(take-assigned):Math.floor(take*group[i].quantity/q*1e8)/1e8;result[group[i].id]=Math.max(0,Math.min(group[i].quantity,n));assigned+=result[group[i].id];}remaining=round(remaining-take);if(remaining<EPS)break;}return result;}
+// Uniform price, price priority then pro rata at the marginal level.
+function clearMarket(buys,sells,previous=1,reference=previous){for(const o of [...buys,...sells])if(!Number.isFinite(o.quantity)||!Number.isFinite(o.price)||o.quantity<0||o.price<=0)throw Error('Invalid order');
+const candidates=[...new Set([previous,...buys.map(o=>o.price),...sells.map(o=>o.price)].map(tick))];let best=null;
+for(const p of candidates){const d=sum(buys.filter(o=>o.price+1e-10>=p).map(o=>o.quantity)),s=sum(sells.filter(o=>o.price-1e-10<=p).map(o=>o.quantity));const rank=[-Math.min(d,s),Math.abs(d-s),Math.abs(p-previous),p];if(!best||rank.some((v,i)=>v<best.rank[i]&&rank.slice(0,i).every((x,j)=>Math.abs(x-best.rank[j])<1e-10)))best={price:p,volume:Math.min(d,s),rank};}
+if(!best||best.volume<EPS)return {price:reference,volume:0,buyFills:{},sellFills:{},trades:[]};
+const b=buys.filter(o=>o.price+1e-10>=best.price).sort((a,b)=>b.price-a.price||a.id.localeCompare(b.id)),s=sells.filter(o=>o.price-1e-10<=best.price).sort((a,b)=>a.price-b.price||a.id.localeCompare(b.id));
+const buyFills=allocate(b,best.volume),sellFills=allocate(s,best.volume),trades=[];let j=0,remain=sellFills[s[0]?.id]||0;
+for(const o of b){let left=buyFills[o.id]||0;while(left>1e-7&&j<s.length){if(remain<1e-7){j++;remain=sellFills[s[j]?.id]||0;continue;}const q=round(Math.min(left,remain));trades.push({buyer:o.owner,seller:s[j].owner,buyId:o.id,sellId:s[j].id,quantity:q,price:best.price,value:round(q*best.price)});left=round(left-q);remain=round(remain-q);}}
+return {price:best.price,volume:round(sum(trades.map(t=>t.quantity))),buyFills,sellFills,trades};}
+function elasticDemand(reference,growth,turn,price,referencePrice){return reference*Math.pow(1+growth,turn)*Math.pow(Math.max(price,.000001)/referencePrice,-.8);}
+
+return {clearMarket,elasticDemand};})();
+modules.credit=(()=>{
+const {cash,debt,transfer,post,arrears}=modules.ledger;
+const {clamp,round,EPS}=modules.util;
+function loanPayment(loan){return {principal:Math.min(loan.balance,loan.installment),interest:loan.balance*loan.rate/4};}
+function due(w,id){const loans=w.loans.filter(l=>l.borrower===id&&l.start<w.turn);return loans.reduce((a,l)=>{const p=loanPayment(l);return {principal:a.principal+p.principal,interest:a.interest+p.interest};},{principal:0,interest:0});}
+function eligibility(n,e,amount,rate,term){const collateral=e.accounts.equipment*clamp(n.utilization,.25,1)*(1-.5*n.legacyShare);const room=Math.max(0,.6*collateral-debt(e));const service=debt(e)/40+debt(e)*rate/4+amount/term+amount*rate/4;const dscr=service>0?Math.max(0,n.forecast.operatingCash)/service:99;return {collateral,room,dscr,eligible:arrears(e)<EPS&&amount<=room+EPS&&dscr>=1.2};}
+function lend(w,id,amount){const e=w.entities[id],n=w.nations.find(n=>n.id===id),p=w.parameters,rate=p.baseRate+p.loanSpread;const test=eligibility(n,e,amount,rate,p.loanTermQuarters);if(!test.eligible)return {paid:0,reason:'collateral / DSCR / arrears',...test};amount=round(Math.min(amount,cash(w.entities.CREDIT)));transfer(w,'CREDIT',id,amount,'receivable','debt','direct loan draw');w.loans.push({id:`L${w.loans.length}`,borrower:id,balance:amount,installment:amount/p.loanTermQuarters,rate,start:w.turn});return {paid:amount,...test};}
+function settleDebt(w,id,protectedCash=0){const e=w.entities[id]; // accrued interest is booked once, not charged again next turn
+for(const l of w.loans.filter(l=>l.borrower===id&&l.start<w.turn)){const p=loanPayment(l);if(p.interest>0)post(w,'interest accrued',[{entity:id,account:'expense',amount:p.interest},{entity:id,account:'arrears',amount:-p.interest},{entity:'CREDIT',account:'interestReceivable',amount:p.interest},{entity:'CREDIT',account:'revenue',amount:-p.interest}]);}
+const interestPaid=Math.min(Math.max(0,cash(e)-protectedCash),arrears(e));transfer(w,id,'CREDIT',interestPaid,'arrears','interestReceivable','interest payment');
+for(const l of w.loans.filter(l=>l.borrower===id&&l.start<w.turn)){l.pastDue=round((l.pastDue||0)+Math.min(l.installment,Math.max(0,l.balance-(l.pastDue||0))));const paid=round(Math.min(Math.max(0,cash(e)-protectedCash),l.pastDue,l.balance));transfer(w,id,'CREDIT',paid,'debt','receivable','principal payment');l.balance=round(l.balance-paid);l.pastDue=round(l.pastDue-paid);}
+}
+
+return {loanPayment,due,eligibility,lend,settleDebt};})();
+modules.world=(()=>{
+const {entity,assets,equity,cash,debt}=modules.ledger;
+const {sorted,sum,copy}=modules.util;
+const SHARES=[[.55,.2,0,.25],[.1,.35,0,.55],[.05,.3,0,.65],[0,.25,0,.75],[0,.1,0,.9],[0,0,0,1],[.5,.15,0,.35]];
+const INTENSITY={I:.002*(85/40),II:.002,III:.002*(90/180)};
+function createWorld(initial,overrides={}){const parameters={...initial.prototypeParameters,neutralCreditCash:10000,neutralEquipmentCapacity:20,neutralEnergyCost:.008,neutralEquipmentCost:.7,constructionCost:.7,physicalDecay:.01,energyCapacityMultiplier:1,...overrides};
+const w={schemaVersion:1,engineVersion:'0.1.0',turn:0,seed:initial.seed,parameters,entities:{},nations:[],loans:[],ledger:[],projects:[],decisions:[],chronicle:[],history:[],prices:{energy:.02,equipment:1,equipmentIII:1.6,compute:.001,other:1},markets:{},referenceDemand:{equipment:0,compute:0,other:0},publicPrevious:[],audit:{ok:true,checks:0},calibration:[]};
+for(const [i,s] of initial.nations.entries()){w.entities[s.id]=entity(s.id,s.cash,s.equipmentBook,s.otherAssets,s.debt,s.equity);const shares=SHARES[i],q=s.annualRevenueReference/4,capacity={equipment:q*shares[0]/.85,compute:{I:q*shares[1]/.001/.85*s.legacyComputeShare,II:q*shares[1]/.001/.85*(1-s.legacyComputeShare),III:0},energy:0,other:q*shares[3]/.85};const depreciation=s.equipmentBook*.025;const operating=Math.max(0,s.annualNonResearchCostReference/4-depreciation);const baselineEnergy=(capacity.compute.I*INTENSITY.I+capacity.compute.II*INTENSITY.II)*.85;const energyCost=baselineEnergy*.02;const variable=operating*.6;const nonEnergy=Math.max(0,variable-energyCost);if(variable<energyCost)w.calibration.push({id:s.id,issue:'energy exceeds variable target',difference:energyCost-variable,adjustment:'nonenergy variable floored; actual cost increases'});
+w.nations.push({id:s.id,color:s.color,genome:s.genome,capacity,legacyShare:s.legacyComputeShare,baseline:{capacity:copy(capacity),revenue:q,operating,fixed:operating*.4,nonEnergy,energy:baselineEnergy,research:s.annualResearchReference/4},forecast:{growth:.02,operatingCash:q-operating,observedRevenue:q},research:{progress:0,stage:'research',readyTurn:null,unlocked:false},utilization:.85,energyFulfillment:1,profit:0,distressed:false,lastOutput:{compute:0,energy:0,equipment:0,other:0,researchCU:0,computeSold:0,energyUsed:0,energyAllocated:0},cumulative:{research:0,capex:0,repayment:0},lastRevenue:q});
+w.referenceDemand.equipment+=q*shares[0];w.referenceDemand.compute+=q*shares[1]/.001;w.referenceDemand.other+=q*shares[3];w.loans.push({id:`L${i}`,borrower:s.id,balance:s.debt,installment:s.debt/80,rate:parameters.baseRate+parameters.loanSpread,start:-1,pastDue:0});}
+w.nations=sorted(w.nations);w.entities.NEUTRAL=entity('NEUTRAL',parameters.neutralCash);w.entities.CREDIT=entity('CREDIT',parameters.neutralCreditCash);const openingDebt=sum(initial.nations.map(n=>n.debt));w.entities.CREDIT.accounts.receivable=openingDebt;w.entities.CREDIT.accounts.capital-=openingDebt;w.entities.SUPPLIER=entity('SUPPLIER');w.neutralEnergyCapacity=1.2*sum(w.nations.map(n=>n.baseline.energy))*parameters.energyCapacityMultiplier;w.initialCash=sum(Object.values(w.entities).map(cash));w.publicPrevious=publicData(w);return w;}
+function publicData(w){return sorted(w.nations).map(n=>({id:n.id,cash:cash(w.entities[n.id]),debt:debt(w.entities[n.id]),revenue:n.lastRevenue,utilization:n.utilization,energyFulfillment:n.energyFulfillment,capacity:copy(n.capacity),commercialized:n.research.unlocked}));}
+function openingTotals(w){return {assets:sum(w.nations.map(n=>assets(w.entities[n.id]))),debt:sum(w.nations.map(n=>debt(w.entities[n.id]))),equity:sum(w.nations.map(n=>equity(w.entities[n.id]))),cash:sum(w.nations.map(n=>cash(w.entities[n.id])))};}
+
+return {SHARES,INTENSITY,createWorld,publicData,openingTotals};})();
+modules.faction=(()=>{
+const {copy,clamp,sorted,EPS}=modules.util;
+const {cash,debt,arrears}=modules.ledger;
+const {due,eligibility}=modules.credit;
+function freeze(x){if(x&&typeof x==='object'){Object.freeze(x);for(const v of Object.values(x))freeze(v);}return x;}
+// A capability boundary: plans receive this object, never the world itself.
+function observe(w,id){const n=w.nations.find(n=>n.id===id),e=w.entities[id];return freeze(copy({turn:w.turn,id,prices:w.prices,own:{...n,accounts:e.accounts,arrears:arrears(e),debt:debt(e)},peers:w.publicPrevious,neutralEnergyCapacity:w.neutralEnergyCapacity,parameters:w.parameters,due:due(w,id),credit:eligibility(n,e,5,w.parameters.baseRate+w.parameters.loanSpread,w.parameters.loanTermQuarters)}));}
+function decide(o){const n=o.own,p=o.prices,g=n.genome.map(x=>x/100),a=n.accounts;const mandatory=o.due.principal+o.due.interest+n.arrears;const operating=n.baseline.operating;const reserve=operating*(.5+g[3]);let free=Math.max(0,a.cash-mandatory-operating-reserve);const costEQ=p.equipment,computeCap=Object.values(n.capacity.compute).reduce((a,b)=>a+b,0);const dscr=mandatory>0?Math.max(0,n.forecast.operatingCash)/mandatory:99;
+const candidate=(action,cost,annualReturn,research,independence,expansion,extra={})=>{const risk=Math.max(0,1-dscr/1.2)+Math.max(0,(reserve-(a.cash-mandatory-operating-cost))/Math.max(reserve,1));const terms={return:clamp(annualReturn/Math.max(cost,.000001),-1,1)*g[2],research:research*g[1],independence:independence*g[5],expansion:clamp(expansion)*g[6],risk:risk*(1-g[0]+g[3])};return {action,cost,terms,score:terms.return+terms.research+terms.independence+terms.expansion-terms.risk,...extra};};
+const eq=5;const demandOutlook=clamp(1+n.forecast.growth*4,.25,2);const expectedUtilization=clamp((o.turn?((n.lastOutput.computeSold||0)/Math.max(computeCap,1)):.85)*demandOutlook);const equipmentUtilization=clamp((o.turn?((n.lastOutput.equipmentSold||0)/Math.max(n.capacity.equipment,1)):.85)*demandOutlook);const publicEnergyNeed=o.peers.reduce((v,p)=>v+p.capacity.compute.I*.00425+p.capacity.compute.II*.002+p.capacity.compute.III*.001,0);const energyUtilization=clamp(publicEnergyNeed*demandOutlook/Math.max(1,o.neutralEnergyCapacity+o.peers.reduce((v,p)=>v+p.capacity.energy,0)+50));const candidates=[candidate('maintain',0,0,0,0,0),candidate('reserve',reserve,0,0,0,0),candidate('repay',5,5*(o.parameters.baseRate+o.parameters.loanSpread),0,0,0),candidate('research',n.research.stage==='validation'?2:10,0,n.research.stage==='validation'?.7:Math.min(1,(.5+g[1])/10),0,0,{cu:n.research.stage==='validation'?1000:10000}),candidate('expand_compute',eq*(n.research.unlocked?Math.max(p.equipmentIII,p.equipment*1.6):costEQ),4*eq*1000*(p.compute-(n.research.unlocked?.001:.002)*p.energy-n.baseline.nonEnergy/Math.max(n.baseline.revenue,1)*.001)*expectedUtilization,0,0,eq*1000/Math.max(computeCap,1000),{quantity:eq,generation:n.research.unlocked?'III':'II'}),candidate('expand_equipment',eq*costEQ,4*eq*(p.equipment-Math.max(.7,n.baseline.nonEnergy/Math.max(n.baseline.revenue,1)))*equipmentUtilization,0,0,eq/Math.max(n.capacity.equipment,1),{quantity:eq,generation:'II'}),candidate('expand_energy',5,4*50*(p.energy-.008)*energyUtilization,0,Math.min(1-n.energyFulfillment,50/Math.max(n.baseline.energy,1)),50/Math.max(n.capacity.energy,50),{quantity:50}),candidate('request_loan',0,0,0,0,0,{quantity:5}),candidate('reduce_production',0,0,0,0,0)];
+// Returning reserve/maintenance choices is explicit even though they consume no cash.
+const plan={id:o.id,turn:o.turn,inputs:{prices:copy(p),cash:a.cash,mandatory,operating,reserve,dscr,forecast:copy(n.forecast),peerTurn:Math.max(0,o.turn-1)},candidates,selected:[],researchBudget:0,capex:null,extraRepay:0,loan:0,operatingBudget:Math.min(operating,Math.max(0,a.cash-mandatory)),executed:{},reduce:a.cash<mandatory+operating};
+for(const c of [...candidates].sort((a,b)=>b.score/Math.max(b.cost,1)-a.score/Math.max(a.cost,1)||a.action.localeCompare(b.action))){let reason='';if(['maintain','reserve'].includes(c.action)){reason='mandatory operating and liquidity reserves retained';}else if(c.action==='request_loan'){if(plan.reduce&&o.credit.eligible&&n.arrears<EPS){plan.loan=5;plan.selected.push(c.action);}else reason='no eligible financing need';}else if(c.action==='reduce_production'){if(plan.reduce)plan.selected.push(c.action);else reason='operating budget available';}else if(n.distressed||n.arrears>EPS)reason='distress: discretionary action suspended';else if(c.cost>free+EPS)reason='insufficient unreserved cash';else if(c.score<=0)reason='nonpositive score';else if(c.action==='research'&&(n.research.unlocked||computeCap<1000))reason='research / compute unavailable';else if(c.action.startsWith('expand_')&&plan.capex)reason='one construction order per quarter';else if(c.action==='repay'&&n.debt<=0)reason='no debt';else {plan.selected.push(c.action);free-=c.cost;if(c.action==='research')plan.researchBudget=c.cost;else if(c.action==='repay')plan.extraRepay=Math.min(c.cost,n.debt);else if(c.action.startsWith('expand_'))plan.capex={kind:c.action.slice(7),quantity:c.quantity,cost:c.cost,generation:c.generation||'II'};}c.reason=reason||'selected';}
+plan.remainingUnreserved=free;return plan;}
+function planNations(w){return sorted(w.nations).map(n=>decide(observe(w,n.id)));}
+
+return {observe,decide,planNations};})();
+modules.production=(()=>{
+const {cash,expense,post,transfer}=modules.ledger;
+const {sum,round,clamp,EPS}=modules.util;
+const {INTENSITY}=modules.world;
+function computeOutput(capacity,energy){const requested=sum(Object.entries(capacity).map(([g,q])=>q*INTENSITY[g]));const ratio=requested>0?Math.min(1,energy/requested):0;return {output:sum(Object.values(capacity))*ratio,byGeneration:Object.fromEntries(Object.entries(capacity).map(([g,q])=>[g,q*ratio])),requested,ratio};}
+function manufacture(w,id,generation,quantity,cost){if(quantity<=EPS)return;const inv=w.entities[id].inventory[generation];inv.quantity=round(inv.quantity+quantity);inv.cost=round(inv.cost+cost);post(w,'equipment manufactured at cost',[{entity:id,account:'inventory',amount:cost},{entity:id,account:'cash',amount:-cost},{entity:'NEUTRAL',account:'cash',amount:cost},{entity:'NEUTRAL',account:'revenue',amount:-cost}]);}
+function sellInventory(w,t,generation,final=false){const inv=w.entities[t.seller].inventory[generation];if(t.quantity>inv.quantity+EPS)throw Error('Inventory overdelivery');const cost=inv.quantity>0?inv.cost*t.quantity/inv.quantity:0;transfer(w,t.buyer,t.seller,t.value,final?'expense':'cip','revenue',`equipment ${generation} delivery`);post(w,'equipment COGS',[{entity:t.seller,account:'expense',amount:cost},{entity:t.seller,account:'inventory',amount:-cost}]);inv.quantity=round(inv.quantity-t.quantity);inv.cost=round(inv.cost-cost);return cost;}
+function progressConstruction(w){for(const project of w.projects){if(project.complete||project.start>=w.turn)continue;project.remaining--;if(project.remaining===0){project.complete=true;project.available=w.turn+1; // book transfer now; output remains unavailable until next turn
+post(w,'construction commissioned',[{entity:project.owner,account:'equipment',amount:project.cost},{entity:project.owner,account:'cip',amount:-project.cost}]);w.chronicle.push({turn:w.turn,kind:'construction',nation:project.owner,text:`${project.kind} commissioned; usable ${w.turn+1}`});}}}
+function activateConstruction(w){for(const project of w.projects){if(!project.complete||project.activated||project.available>w.turn)continue;const n=w.nations.find(n=>n.id===project.owner);if(project.kind==='compute')n.capacity.compute[project.generation]+=project.quantity*1000;else n.capacity[project.kind]+=project.quantity;project.activated=true;if(project.generation==='III')w.chronicle.push({turn:w.turn,kind:'adoption',nation:project.owner,text:'Gen III capacity adopted'});}}
+function depreciate(w,n,openingBook){const e=w.entities[n.id],amount=Math.min(e.accounts.equipment,openingBook*w.parameters.depreciationQuarterly);if(amount>EPS)post(w,'equipment depreciation',[{entity:n.id,account:'expense',amount},{entity:n.id,account:'equipment',amount:-amount}]);for(const k of ['equipment','energy','other'])n.capacity[k]*=1-w.parameters.physicalDecay;for(const g of ['I','II','III'])n.capacity.compute[g]*=1-w.parameters.physicalDecay;}
+
+return {computeOutput,manufacture,sellInventory,progressConstruction,activateConstruction,depreciate};})();
+modules.research=(()=>{
+const {expense,cash}=modules.ledger;
+const {random}=modules.rng;
+function research(w,n,budget,availableCU){const r=n.research;if(r.unlocked)return {paid:0,cu:0};
+if(r.stage==='validation'){if(r.readyTurn>w.turn||budget<2||availableCU<1000||cash(w.entities[n.id])<2)return {paid:0,cu:0};expense(w,n.id,2,'independent validation');n.cumulative.research+=2;const success=random(w.seed,w.turn,n.id,'validation')<.7;w.chronicle.push({turn:w.turn,nation:n.id,kind:'validation',success,text:success?'Gen III validation succeeded':'Validation failed; progress retains 80%'});if(success){r.unlocked=true;r.stage='commercialization';r.usableTurn=w.turn+1;w.chronicle.push({turn:w.turn,nation:n.id,kind:'commercialization',text:'Gen III design; compatible manufacture begins next quarter'});}else{r.progress*=.8;r.stage='research';r.readyTurn=null;}return {paid:2,cu:1000};}
+const paid=Math.min(budget,cash(w.entities[n.id]),availableCU/1000);if(paid<=0)return {paid:0,cu:0};const cu=paid*1000;expense(w,n.id,paid,'research');n.cumulative.research+=paid;r.progress+=Math.min(paid/10,cu/10000)*(.5+n.genome[1]/100);if(r.progress>=10){r.progress=10;r.stage='validation';r.readyTurn=w.turn+1;w.chronicle.push({turn:w.turn,nation:n.id,kind:'research',text:'Research complete; validation eligible next quarter'});}return {paid,cu};}
+
+return {research};})();
+modules.audit=(()=>{
+const {cash,debt,arrears,balance}=modules.ledger;
+const {sum,EPS}=modules.util;
+function audit(w,fromJournal=0){const errors=[];const check=(ok,message)=>{if(!ok)errors.push(message);};check(Math.abs(sum(Object.values(w.entities).map(cash))-w.initialCash)<.002,'world cash conservation');
+for(const e of Object.values(w.entities)){check(Math.abs(balance(e))<.002,`balance sheet ${e.id}`);for(const [k,v] of Object.entries(e.accounts))check(Number.isFinite(v),`finite ${e.id}.${k}`);for(const k of ['cash','inventory','equipment','cip','receivable','interestReceivable'])check(e.accounts[k]>=-EPS,`nonnegative ${e.id}.${k}`);check(e.accounts.debt<=EPS&&e.accounts.arrears<=EPS,`liabilities ${e.id}`);check(Math.abs(e.accounts.inventory-sum(Object.values(e.inventory).map(i=>i.cost)))<.002,`inventory cost ${e.id}`);for(const i of Object.values(e.inventory))check(i.quantity>=-EPS&&i.cost>=-EPS,`inventory ${e.id}`);}
+for(const n of w.nations){const e=w.entities[n.id];check(Math.abs(debt(e)-sum(w.loans.filter(l=>l.borrower===n.id).map(l=>l.balance)))<.002,`loan reconciliation ${n.id}`);for(const q of [n.capacity.equipment,n.capacity.energy,n.capacity.other,...Object.values(n.capacity.compute)])check(Number.isFinite(q)&&q>=0,`capacity ${n.id}`);const o=n.lastOutput;check(o.researchCU<=o.compute+EPS&&o.computeSold+o.researchCU<=o.compute+.01,`compute conservation ${n.id}`);check(o.energyUsed<=o.energyAllocated+EPS,`energy conservation ${n.id}`);}
+check(Math.abs(w.entities.CREDIT.accounts.receivable-sum(w.loans.map(l=>l.balance)))<.002,'credit receivable');check(Math.abs(w.entities.CREDIT.accounts.interestReceivable-sum(w.nations.map(n=>arrears(w.entities[n.id]))))<.002,'interest receivable');
+for(const tx of w.ledger.slice(fromJournal)){check(Math.abs(sum(tx.entries.filter(x=>x.account==='cash').map(x=>x.amount)))<EPS,`transaction cash ${tx.id}`);const groups={};for(const x of tx.entries)groups[x.entity]=(groups[x.entity]||0)+x.amount;for(const [id,v] of Object.entries(groups))check(Math.abs(v)<EPS,`journal ${tx.id} ${id}`);check(Object.keys(groups).sort().join('|')===tx.counterparties.join('|'),`counterparty ${tx.id}`);}
+for(const [name,m] of Object.entries(w.markets)){check(Math.abs(sum(Object.values(m.buyFills))-sum(Object.values(m.sellFills)))<.01,`market fills ${name}`);}
+for(const [g,m] of Object.entries(w.materialBalance||{}))check(Math.abs(m.opening+m.produced-m.delivered-m.closing)<.0001,`equipment physical conservation ${g}`);for(const n of w.nations)check(Math.abs(w.entities[n.id].accounts.cip-sum(w.projects.filter(p=>p.owner===n.id&&!p.complete).map(p=>p.cost)))<.003,`CIP reconciliation ${n.id}`);return {ok:errors.length===0,errors,checks:w.ledger.length-fromJournal,turn:w.turn};}
+
+return {audit};})();
+modules.save=(()=>{
+const {hash,EPS}=modules.util;
+const {audit}=modules.audit;
+const {createWorld}=modules.world;
+const IDS=['ASTRELIA','AUREVANT','CAELOR','CYLVARIS','MIRAVIA','NOVACRIS','VERDAX'];
+const assert=(b,m)=>{if(!b)throw Error(`Invalid save: ${m}`);};
+function finiteTree(x,depth=0){assert(depth<60,'excessive nesting');if(typeof x==='number')assert(Number.isFinite(x),'nonfinite number');if(x&&typeof x==='object')for(const [k,v] of Object.entries(x)){assert(!['__proto__','constructor','prototype'].includes(k),'unsafe key');finiteTree(v,depth+1);}}
+function number(x,min=0,max=1e15){return typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;}
+function validateState(w,initial){finiteTree(w);assert(w?.schemaVersion===1&&w.engineVersion==='0.1.0','schema / engine version');assert(Number.isInteger(w.turn)&&w.turn>=0&&w.turn<=400,'turn');assert(Number.isInteger(w.seed)&&w.seed>=0&&w.seed<=4294967295,'seed');assert(Array.isArray(w.nations)&&w.nations.map(n=>n.id).sort().join()===IDS.join(),'seven nation IDs');assert(Object.keys(w.entities).sort().join()===[...IDS,'CREDIT','NEUTRAL','SUPPLIER'].sort().join(),'entity IDs');assert(w.history?.length===w.turn&&w.decisions?.length===w.turn*7,'history length');assert(Array.isArray(w.loans)&&Array.isArray(w.ledger)&&Array.isArray(w.projects)&&Array.isArray(w.chronicle),'state arrays');assert(w.ledger.length<=200000&&w.projects.length<=10000,'size limits');
+for(const [k,v] of Object.entries(w.parameters))assert(number(v,0,1e6),`parameter ${k}`);const template=createWorld(initial,w.parameters);for(const k of Object.keys(template.parameters))assert(k in w.parameters,`missing parameter ${k}`);assert(w.parameters.depreciationQuarterly<=1&&w.parameters.physicalDecay<=1&&w.parameters.forecastLearning<=1&&Number.isInteger(w.parameters.constructionQuarters)&&w.parameters.constructionQuarters>=1,'bounded parameters');
+for(const k of Object.keys(template.prices))assert(number(w.prices[k],.000001,1e9),`price ${k}`);for(const n of w.nations){assert(n.genome?.length===8&&n.genome.every(x=>number(x,0,100)),'genome');assert(n.research&&number(n.research.progress,0,10)&&['research','validation','commercialization'].includes(n.research.stage),'research state');assert(typeof n.research.unlocked==='boolean'&&number(n.forecast.growth,-1,10)&&number(n.forecast.operatingCash,-1e15),'forecast');assert(number(n.capacity.equipment)&&number(n.capacity.energy)&&number(n.capacity.other)&&['I','II','III'].every(g=>number(n.capacity.compute[g])),'capacity');assert(n.baseline&&number(n.baseline.fixed)&&number(n.baseline.nonEnergy)&&number(n.baseline.operating)&&number(n.baseline.revenue),'baseline');}
+assert(w.publicPrevious?.length===7&&w.publicPrevious.every(x=>IDS.includes(x.id)),'public snapshot');for(const p of w.projects)assert(IDS.includes(p.owner)&&number(p.quantity)&&number(p.cost)&&Number.isInteger(p.remaining)&&p.remaining>=0&&['compute','equipment','energy'].includes(p.kind)&&['II','III'].includes(p.generation),'project');for(const l of w.loans)assert(IDS.includes(l.borrower)&&number(l.balance)&&number(l.installment)&&number(l.rate,0,10)&&number(l.pastDue||0)&&Number.isInteger(l.start),'loan');
+const ids=new Set();for(const tx of w.ledger){assert(typeof tx.id==='string'&&!ids.has(tx.id)&&Number.isInteger(tx.turn)&&tx.turn>=0&&tx.turn<w.turn,'journal identity');ids.add(tx.id);for(const line of tx.entries){assert(w.entities[line.entity]&&line.account in template.entities[line.entity].accounts&&number(line.amount,-1e15),'journal account');template.entities[line.entity].accounts[line.account]+=line.amount;}}
+for(const [id,e] of Object.entries(w.entities)){assert(e.id===id,'entity identity');assert(Object.keys(e.accounts).sort().join()===Object.keys(template.entities[id].accounts).sort().join(),'account set');for(const [k,v] of Object.entries(e.accounts))assert(Math.abs(v-template.entities[id].accounts[k])<.003,`journal reconciliation ${id}.${k}`);}
+const result=audit(w);assert(result.ok,result.errors.join('; '));return w;}
+function encode(w){return JSON.stringify({format:'FILWEN-AWS',checksum:hash(w),state:w});}
+function decode(text,initial){assert(typeof text==='string'&&text.length<=100_000_000,'file size');const envelope=JSON.parse(text);assert(envelope.format==='FILWEN-AWS'&&typeof envelope.checksum==='string','format');assert(envelope.checksum===hash(envelope.state),'checksum');return validateState(envelope.state,initial);}
+function saveLocal(w){try{localStorage.setItem('filwen-aws-v1',encode(w));return {ok:true};}catch(e){return {ok:false,error:`保存できませんでした / Save failed: ${e.name}. Export JSONを利用してください。`};}}
+
+return {validateState,encode,decode,saveLocal};})();
+modules.engine=(()=>{
+const {copy,sorted,sum,clamp,round,EPS}=modules.util;
+const {cash,debt,arrears,assets,equity,transfer,expense,post}=modules.ledger;
+const {publicData,INTENSITY}=modules.world;
+const {clearMarket,elasticDemand}=modules.market;
+const {planNations}=modules.faction;
+const {due,lend,settleDebt}=modules.credit;
+const {manufacture,sellInventory,activateConstruction,progressConstruction,computeOutput,depreciate}=modules.production;
+const {research}=modules.research;
+const {audit}=modules.audit;
+class AuditError extends Error{constructor(diagnostic){super('Atomic turn rolled back: '+diagnostic.errors.join('; '));this.diagnostic=diagnostic;}}
+const order=(id,owner,quantity,price)=>({id,owner,quantity:Math.max(0,round(quantity)),price:Math.max(.000001,Math.round(price*1e6)/1e6)});
+function internal(w,id,cost,memo){if(cost<=EPS)return;post(w,memo,[{entity:id,account:'expense',amount:cost},{entity:id,account:'revenue',amount:-cost}]);}
+function runMarket(w,name,buys,sells,reference){const result=clearMarket(buys,sells,w.prices[name],reference);w.prices[name]=result.price;w.markets[name]=result;return result;}
+function executeTurn(w){w.nations=sorted(w.nations);activateConstruction(w);const priorPublic=publicData(w),journalStart=w.ledger.length;const openingBooks=Object.fromEntries(w.nations.map(n=>[n.id,w.entities[n.id].accounts.equipment]));const openingProfit=Object.fromEntries(w.nations.map(n=>[n.id,-w.entities[n.id].accounts.revenue-w.entities[n.id].accounts.expense]));const openingRevenues=Object.fromEntries(w.nations.map(n=>[n.id,-w.entities[n.id].accounts.revenue]));
+const plans=planNations(w),states={};const stockOpening=Object.fromEntries(['II','III'].map(g=>[g,sum(w.nations.map(n=>w.entities[n.id].inventory[g].quantity))]));const stockProduced={II:0,III:0},stockDelivered={II:0,III:0};
+// Credit is allocated pro rata before a penny of discretionary spending.
+const requests=plans.filter(p=>p.loan>0),totalRequest=sum(requests.map(p=>p.loan)),creditCash=cash(w.entities.CREDIT);for(const p of requests){p.executed.loan=lend(w,p.id,Math.min(p.loan,totalRequest?creditCash*p.loan/totalRequest:0));}
+const buyerOpening=cash(w.entities.NEUTRAL),finalVolumes={},potentialCosts={};for(const sector of ['equipment','compute','other']){finalVolumes[sector]=elasticDemand(w.referenceDemand[sector],w.parameters.finalDemandGrowthQuarterly,w.turn,w.prices[sector],sector==='compute'?.001:1);potentialCosts[sector]=finalVolumes[sector]*w.prices[sector]*1.25;}const demandScale=Math.min(1,buyerOpening*.15/Math.max(sum(Object.values(potentialCosts)),EPS));
+// Operating + mandatory + discretionary budgets were all reserved from opening cash.
+for(const n of w.nations){const p=plans.find(p=>p.id===n.id),e=w.entities[n.id],d=due(w,n.id);const reserved=d.principal+d.interest+arrears(e)+p.researchBudget+(p.capex?.cost||0)+p.extraRepay;const ops=Math.max(0,Math.min(p.operatingBudget,cash(e)-reserved));const fixed=Math.min(ops,n.baseline.fixed);expense(w,n.id,fixed,'fixed operating inputs');const fixedRatio=n.baseline.fixed>EPS?fixed/n.baseline.fixed:1;let variable=Math.max(0,ops-fixed);const ownEnergy=Math.min(n.capacity.energy*fixedRatio,variable/Math.max(w.parameters.neutralEnergyCost,EPS));const generationCost=ownEnergy*w.parameters.neutralEnergyCost;expense(w,n.id,generationCost,'national energy inputs');variable-=generationCost;const need=sum(Object.entries(n.capacity.compute).map(([g,q])=>q*INTENSITY[g]))*fixedRatio;const energyFraction=n.baseline.operating>n.baseline.fixed?clamp(n.baseline.energy*.02/(n.baseline.operating-n.baseline.fixed)):0;const energyBudget=variable*energyFraction;states[n.id]={ops,fixedRatio,variable,energyBudget,nonEnergyBudget:variable-energyBudget,need,ownEnergy,energyAllocated:0,output:{compute:0,equipment:0,other:0,energy:ownEnergy,researchCU:0,computeSold:0,equipmentSold:0,energySold:0,energyUsed:0,energyAllocated:0}};}
+const energyBuys=w.nations.map(n=>{const s=states[n.id],limit=Math.max(.000001,w.prices.energy*1.25);return order(n.id+'-energy-buy',n.id,Math.min(s.need,s.energyBudget/limit),limit);});const energySells=[order('SUPPLIER-energy','SUPPLIER',w.neutralEnergyCapacity,Math.max(w.parameters.neutralEnergyCost,w.prices.energy*.98)),...w.nations.map(n=>order(n.id+'-energy-sell',n.id,states[n.id].ownEnergy,Math.max(w.parameters.neutralEnergyCost,w.prices.energy*.98)))];
+const energy=runMarket(w,'energy',energyBuys,energySells,.02);for(const t of energy.trades){if(t.buyer!==t.seller)transfer(w,t.buyer,t.seller,t.value,'expense','revenue','energy delivered');states[t.buyer].energyAllocated+=t.quantity;if(t.seller==='SUPPLIER')expense(w,'SUPPLIER',t.quantity*w.parameters.neutralEnergyCost,'neutral energy inputs');else states[t.seller].output.energySold+=t.quantity;}
+// Manufacture national equipment; all nonenergy variable costs are paid before offers.
+for(const n of w.nations){const s=states[n.id],p=plans.find(p=>p.id===n.id),computed=computeOutput(n.capacity.compute,s.energyAllocated);const compute=Math.min(computed.output,sum(Object.values(n.capacity.compute))*s.fixedRatio);let eq=n.capacity.equipment*s.fixedRatio,other=n.capacity.other*s.fixedRatio;const ref=n.baseline.revenue*.85/.85;const outputValue=eq+other+compute*.001;const coefficient=n.baseline.nonEnergy/Math.max(n.baseline.revenue,EPS);const expected=outputValue*coefficient;const scale=expected>0?Math.min(1,s.nonEnergyBudget/expected):1;eq*=scale;other*=scale;const realCompute=compute*scale,eqCost=eq*coefficient;const eligible=n.research.unlocked&&n.research.usableTurn<=w.turn;const thirdOrders=sum(plans.filter(p=>p.capex?.generation==='III').map(p=>p.capex.quantity));const thirdCapacity=sum(w.nations.filter(x=>x.research.unlocked&&x.research.usableTurn<=w.turn).map(x=>x.capacity.equipment));const eqIII=eligible?Math.min(eq/1.6,thirdOrders*n.capacity.equipment/Math.max(thirdCapacity,EPS)):0;stockProduced.III+=eqIII;stockProduced.II+=Math.max(0,eq-eqIII*1.6);manufacture(w,n.id,'III',eqIII,eqIII*1.6*coefficient);manufacture(w,n.id,'II',Math.max(0,eq-eqIII*1.6),Math.max(0,eqCost-eqIII*1.6*coefficient));expense(w,n.id,(other+realCompute*.001)*coefficient,'variable service inputs');s.output.equipment=eq;s.output.other=other;s.output.compute=realCompute;s.output.energyUsed=sum(Object.entries(computed.byGeneration).map(([g,q])=>q*INTENSITY[g]))*scale;s.output.energyAllocated=s.energyAllocated;n.energyFulfillment=s.need>EPS?Math.min(1,s.energyAllocated/s.need):1;n.utilization=sum(Object.values(n.capacity.compute))>EPS?realCompute/sum(Object.values(n.capacity.compute)):Math.min(1,other/Math.max(n.capacity.other,EPS));
+const protectedDue=due(w,n.id);s.researchBudget=Math.min(p.researchBudget,Math.max(0,cash(w.entities[n.id])-protectedDue.principal-protectedDue.interest-arrears(w.entities[n.id])-(p.capex?.cost||0)-p.extraRepay));if(n.research.stage==='validation')s.researchCU=s.researchBudget>=2&&realCompute>=1000?1000:0;else s.researchCU=Math.min(realCompute,s.researchBudget*1000);}
+// Staged equipment procurement and final absorption share a single batch per vintage.
+for(const generation of ['II','III']){const name=generation==='II'?'equipment':'equipmentIII',ref=generation==='II'?1:1.6;const buys=[],sells=[];if(generation==='II')buys.push(order('NEUTRAL-final-eq','NEUTRAL',finalVolumes.equipment*demandScale,w.prices.equipment*1.25));for(const p of plans){if(p.capex&&['compute','equipment'].includes(p.capex.kind)&&p.capex.generation===generation)buys.push(order(p.id+'-capex',p.id,p.capex.quantity,p.capex.cost/p.capex.quantity));}
+for(const n of w.nations){const inv=w.entities[n.id].inventory[generation],unit=inv.quantity>EPS?inv.cost/inv.quantity:0;sells.push(order(n.id+'-eq-'+generation,n.id,inv.quantity,Math.max(unit*1.05,w.prices[name]*.98)));}if(generation==='II')sells.push(order('SUPPLIER-eq','SUPPLIER',w.parameters.neutralEquipmentCapacity,Math.max(w.parameters.neutralEquipmentCost,w.prices.equipment*.98)));
+const m=runMarket(w,name,buys,sells,ref);for(const t of m.trades){const final=t.buyer==='NEUTRAL';let projectCost=t.value;if(t.seller==='SUPPLIER'){transfer(w,t.buyer,'SUPPLIER',t.value,final?'expense':'cip','revenue','neutral equipment delivered');const cost=t.quantity*w.parameters.neutralEquipmentCost;expense(w,'SUPPLIER',cost,'neutral equipment production');}else if(t.buyer===t.seller){const inv=w.entities[t.seller].inventory[generation],cost=inv.cost*t.quantity/inv.quantity;post(w,'own equipment capitalized at cost',[{entity:t.buyer,account:'cip',amount:cost},{entity:t.buyer,account:'inventory',amount:-cost}]);inv.quantity=round(inv.quantity-t.quantity);inv.cost=round(inv.cost-cost);projectCost=cost;}else sellInventory(w,t,generation,final);
+if(t.seller!=='SUPPLIER'){states[t.seller].output.equipmentSold+=t.quantity;stockDelivered[generation]+=t.quantity;}if(!final){const p=plans.find(p=>p.id===t.buyer);w.projects.push({id:`P${w.projects.length}`,owner:t.buyer,kind:p.capex.kind,quantity:t.quantity,cost:projectCost,generation,start:w.turn,remaining:w.parameters.constructionQuarters,complete:false});p.executed.capex=(p.executed.capex||0)+projectCost;w.nations.find(n=>n.id===t.buyer).cumulative.capex+=projectCost;}}
+}
+for(const p of plans){if(p.capex?.kind==='energy'){const amount=Math.min(p.capex.cost,cash(w.entities[p.id]));const quantity=amount*10;if(amount>EPS){transfer(w,p.id,'SUPPLIER',amount,'cip','revenue','energy construction');expense(w,'SUPPLIER',amount*w.parameters.constructionCost,'neutral construction inputs');w.projects.push({id:`P${w.projects.length}`,owner:p.id,kind:'energy',quantity,cost:amount,generation:'II',start:w.turn,remaining:w.parameters.constructionQuarters,complete:false});p.executed.capex=amount;w.nations.find(n=>n.id===p.id).cumulative.capex+=amount;}}}
+progressConstruction(w);
+for(const sector of ['compute','other']){const ref=sector==='compute'?.001:1;const buys=[order('NEUTRAL-final-'+sector,'NEUTRAL',finalVolumes[sector]*demandScale,w.prices[sector]*1.25)];const sells=w.nations.map(n=>{const s=states[n.id],q=sector==='compute'?s.output.compute-s.researchCU:s.output.other;const unit=n.baseline.nonEnergy/Math.max(n.baseline.revenue,EPS)*ref+(sector==='compute'?w.prices.energy*.002:0);return order(n.id+'-'+sector,n.id,q,Math.max(.000001,unit*1.05,w.prices[sector]*.98));});const m=runMarket(w,sector,buys,sells,ref);for(const t of m.trades){transfer(w,t.buyer,t.seller,t.value,'expense','revenue',sector+' delivered');if(sector==='compute')states[t.seller].output.computeSold+=t.quantity;}}
+for(const n of w.nations){const s=states[n.id],p=plans.find(p=>p.id===n.id);const rr=research(w,n,s.researchBudget,s.researchCU);s.output.researchCU=rr.cu;p.executed.research=rr.paid;p.executed.researchCU=rr.cu;n.lastOutput=s.output;depreciate(w,n,openingBooks[n.id]);const before=debt(w.entities[n.id]);const protectedLoan=p.executed.loan?.paid||0;settleDebt(w,n.id,protectedLoan);n.cumulative.repayment+=before-debt(w.entities[n.id]);const extra=Math.min(p.extraRepay,Math.max(0,cash(w.entities[n.id])-protectedLoan),debt(w.entities[n.id]));let left=extra;for(const l of w.loans.filter(l=>l.borrower===n.id&&l.start<w.turn)){const paid=Math.min(left,l.balance);transfer(w,n.id,'CREDIT',paid,'debt','receivable','extra principal');l.balance=round(l.balance-paid);l.pastDue=Math.min(l.pastDue||0,l.balance);left-=paid;if(left<EPS)break;}p.executed.extraRepay=extra-left;n.cumulative.repayment+=extra-left;const e=w.entities[n.id];n.profit=-e.accounts.revenue-e.accounts.expense-openingProfit[n.id];n.lastRevenue=-e.accounts.revenue-openingRevenues[n.id];const growth=n.forecast.observedRevenue>EPS?n.lastRevenue/n.forecast.observedRevenue-1:0;n.forecast.growth=(1-w.parameters.forecastLearning)*n.forecast.growth+w.parameters.forecastLearning*clamp(growth,-.5,.5);n.forecast.observedRevenue=n.lastRevenue;n.forecast.operatingCash=n.profit+openingBooks[n.id]*w.parameters.depreciationQuarterly;n.distressed=arrears(e)>EPS||w.loans.some(l=>l.borrower===n.id&&l.pastDue>EPS)||equity(e)<0||(cash(e)<n.baseline.fixed&&n.lastRevenue<n.baseline.fixed);if(n.distressed&&!priorPublic.find(x=>x.id===n.id)?.distressed&&w.turn%4===0)w.chronicle.push({turn:w.turn,nation:n.id,kind:'distress',text:'Distress persists; no rescue funding'});}
+w.decisions.push(...plans);w.publicPrevious=priorPublic;w.history.push({turn:w.turn+1,prices:copy(w.prices),volumes:Object.fromEntries(Object.entries(w.markets).map(([k,m])=>[k,m.volume])),neutralCash:cash(w.entities.NEUTRAL),creditCash:cash(w.entities.CREDIT),nations:w.nations.map(n=>({id:n.id,assets:assets(w.entities[n.id]),cash:cash(w.entities[n.id]),debt:debt(w.entities[n.id]),arrears:arrears(w.entities[n.id]),equity:equity(w.entities[n.id]),profit:n.profit,research:n.research.progress,unlocked:n.research.unlocked,utilization:n.utilization,energyFulfillment:n.energyFulfillment,distressed:n.distressed}))});
+w.materialBalance=Object.fromEntries(['II','III'].map(g=>[g,{opening:stockOpening[g],produced:stockProduced[g],delivered:stockDelivered[g],closing:sum(w.nations.map(n=>w.entities[n.id].inventory[g].quantity))}]));w.audit=audit(w,journalStart);if(!w.audit.ok)throw new AuditError(w.audit);w.turn++;return w;}
+// Transactional API. Input is untouched even when a partially settled turn fails.
+function step(world,orders=[]){if(orders.length)throw Error('Observer Mode does not accept player orders');if(world.turn>=400)return world;const {ledger,decisions,chronicle,history,...mutable}=world;const draft=copy(mutable);draft.ledger=[...ledger];draft.decisions=[...decisions];draft.chronicle=[...chronicle];draft.history=[...history];return executeTurn(draft);}
+
+return {AuditError,step};})();
+(()=>{
+const {createWorld,openingTotals}=modules.world;
+const {step,AuditError}=modules.engine;
+const {cash,debt,arrears,assets,equity}=modules.ledger;
+const {sum,date,copy}=modules.util;
+const {encode,decode,saveLocal}=modules.save;
+const $=id=>document.getElementById(id),num=(v,d=1)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d}),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initial={
+  "version": "0.1",
+  "year": 2080,
+  "quarter": 1,
+  "seed": 2080,
+  "unit": "billion Credit",
+  "traits": [
+    "risk",
+    "research",
+    "horizon",
+    "liquidity",
+    "openness",
+    "autonomy",
+    "expansion",
+    "adaptability"
+  ],
+  "allocationOrder": [
+    "research",
+    "capex",
+    "equityInvestment",
+    "extraRepayment",
+    "reserve"
+  ],
+  "nations": [
+    {
+      "id": "VERDAX",
+      "color": "#38866b",
+      "cash": 180,
+      "equipmentBook": 1450,
+      "otherAssets": 170,
+      "debt": 1080,
+      "equity": 720,
+      "annualRevenueReference": 620,
+      "annualNonResearchCostReference": 400,
+      "annualResearchReference": 80,
+      "genome": [
+        65,
+        75,
+        70,
+        40,
+        35,
+        85,
+        85,
+        45
+      ],
+      "allocationReference": [
+        25,
+        40,
+        10,
+        15,
+        10
+      ],
+      "legacyComputeShare": 0.45
+    },
+    {
+      "id": "ASTRELIA",
+      "color": "#527dc8",
+      "cash": 260,
+      "equipmentBook": 620,
+      "otherAssets": 320,
+      "debt": 360,
+      "equity": 840,
+      "annualRevenueReference": 420,
+      "annualNonResearchCostReference": 230,
+      "annualResearchReference": 120,
+      "genome": [
+        60,
+        100,
+        95,
+        55,
+        65,
+        75,
+        55,
+        85
+      ],
+      "allocationReference": [
+        50,
+        20,
+        5,
+        10,
+        15
+      ],
+      "legacyComputeShare": 0.2
+    },
+    {
+      "id": "AUREVANT",
+      "color": "#c29a42",
+      "cash": 420,
+      "equipmentBook": 780,
+      "otherAssets": 600,
+      "debt": 990,
+      "equity": 810,
+      "annualRevenueReference": 700,
+      "annualNonResearchCostReference": 530,
+      "annualResearchReference": 60,
+      "genome": [
+        80,
+        50,
+        65,
+        65,
+        60,
+        45,
+        95,
+        80
+      ],
+      "allocationReference": [
+        15,
+        25,
+        30,
+        10,
+        20
+      ],
+      "legacyComputeShare": 0.35
+    },
+    {
+      "id": "CYLVARIS",
+      "color": "#59718d",
+      "cash": 300,
+      "equipmentBook": 420,
+      "otherAssets": 280,
+      "debt": 250,
+      "equity": 750,
+      "annualRevenueReference": 460,
+      "annualNonResearchCostReference": 280,
+      "annualResearchReference": 70,
+      "genome": [
+        30,
+        65,
+        80,
+        90,
+        55,
+        65,
+        45,
+        65
+      ],
+      "allocationReference": [
+        25,
+        15,
+        15,
+        15,
+        30
+      ],
+      "legacyComputeShare": 0.3
+    },
+    {
+      "id": "MIRAVIA",
+      "color": "#9767c7",
+      "cash": 180,
+      "equipmentBook": 480,
+      "otherAssets": 140,
+      "debt": 320,
+      "equity": 480,
+      "annualRevenueReference": 320,
+      "annualNonResearchCostReference": 220,
+      "annualResearchReference": 70,
+      "genome": [
+        65,
+        80,
+        75,
+        45,
+        100,
+        40,
+        75,
+        85
+      ],
+      "allocationReference": [
+        40,
+        25,
+        5,
+        10,
+        20
+      ],
+      "legacyComputeShare": 0.4
+    },
+    {
+      "id": "CAELOR",
+      "color": "#bd6464",
+      "cash": 90,
+      "equipmentBook": 660,
+      "otherAssets": 50,
+      "debt": 560,
+      "equity": 240,
+      "annualRevenueReference": 210,
+      "annualNonResearchCostReference": 160,
+      "annualResearchReference": 70,
+      "genome": [
+        95,
+        85,
+        100,
+        25,
+        45,
+        90,
+        90,
+        75
+      ],
+      "allocationReference": [
+        40,
+        40,
+        0,
+        10,
+        10
+      ],
+      "legacyComputeShare": 0.5
+    },
+    {
+      "id": "NOVACRIS",
+      "color": "#ce8548",
+      "cash": 45,
+      "equipmentBook": 65,
+      "otherAssets": 10,
+      "debt": 24,
+      "equity": 96,
+      "annualRevenueReference": 38,
+      "annualNonResearchCostReference": 21,
+      "annualResearchReference": 13,
+      "genome": [
+        85,
+        95,
+        70,
+        70,
+        50,
+        45,
+        70,
+        95
+      ],
+      "allocationReference": [
+        55,
+        15,
+        0,
+        5,
+        25
+      ],
+      "legacyComputeShare": 0.1
+    }
+  ],
+  "prototypeParameters": {
+    "neutralCash": 20000,
+    "baseRate": 0.04,
+    "loanSpread": 0.035,
+    "loanTermQuarters": 40,
+    "legacyDebtTermQuarters": 80,
+    "depreciationQuarterly": 0.025,
+    "finalDemandGrowthQuarterly": 0.02,
+    "forecastLearning": 0.25,
+    "constructionQuarters": 2,
+    "energyPrice": 0.02,
+    "computePrice": 0.001,
+    "priceFloor": 1e-06
+  }
+};
+let world=createWorld(initial),selected='ASTRELIA',tab='decisions',timer=null,playing=false,failed=false;
+const actionNames={maintain:'維持',reserve:'流動性確保',repay:'追加返済',research:'研究・検証',expand_compute:'計算設備拡張',expand_equipment:'製造設備拡張',expand_energy:'発電設備拡張',request_loan:'融資申請',reduce_production:'生産縮小'};
+function message(s,error=false){$('message').textContent=s;$('message').classList.toggle('bad',error);}
+function pause(){playing=false;clearTimeout(timer);timer=null;$('play').textContent='▶ 再生 / Play';}
+function advance(){try{world=step(world);failed=false;render();if(world.turn>=400){pause();message('2180 Q1 — 100年間の観測が完了しました。結果をExport JSONで保存できます。');}}catch(e){pause();failed=true;message(e.message,true);$('audit').textContent='⚠ ROLLED BACK';$('audit').classList.add('bad');$('audit-detail').textContent='監査エラー。直前の確定状態を維持しています。';}}
+function loop(){if(!playing||world.turn>=400)return;advance();if(playing)timer=setTimeout(loop,Number($('speed').value));}
+function render(){const nations=world.nations;$('date').textContent=date(world.turn);$('elapsed').textContent=`YEAR ${String(Math.floor(world.turn/4)).padStart(3,'0')} / 100 · Q${world.turn}`;$('assets').textContent=num(sum(nations.map(n=>assets(world.entities[n.id]))),0);$('cash').textContent=num(sum(nations.map(n=>cash(world.entities[n.id]))),0);$('world-equity').textContent=`Equity ${num(sum(nations.map(n=>equity(world.entities[n.id]))),0)} · Debt ${num(sum(nations.map(n=>debt(world.entities[n.id]))),0)}`;$('compute').textContent=world.turn?num(sum(nations.map(n=>n.lastOutput.compute)),0):'—';$('compute-sales').textContent=world.turn?`Sales ${num(world.markets.compute?.volume||0,0)} · Research ${num(sum(nations.map(n=>n.lastOutput.researchCU)),0)} CU`:'供給と研究への配分を実測';$('audit').textContent='✓ BALANCED';$('audit').classList.remove('bad');$('audit-detail').textContent=`${num(world.ledger.length,0)} journal entries · Cash conserved`;$('play').disabled=$('step').disabled=world.turn>=400;
+$('nations').innerHTML=nations.map(n=>{const e=world.entities[n.id];return `<button class="nation-card ${selected===n.id?'selected':''}" style="--nation:${n.color}" data-nation="${n.id}" aria-pressed="${selected===n.id}" aria-label="${n.id} 国家詳細"><span class="nation-name">${n.id}</span><span class="status">${n.distressed?'⚠':'○'}</span><strong>${num(assets(e),0)}</strong><small>ASSETS / B C</small><div class="card-line"><span>現金 ${num(cash(e),0)}</span><span>${n.distressed?'資金難':'稼働'}</span></div><div class="meter"><i style="background:${n.color};width:${Math.min(100,n.research.progress*10)}%"></i></div><div class="card-line"><span>${n.research.unlocked?'Gen III 設計':'研究'}</span><span>${n.research.unlocked?'UNLOCKED':num(n.research.progress*10,0)+'%'}</span></div></button>`;}).join('');for(const button of $('nations').querySelectorAll('button'))button.onclick=()=>{selected=button.dataset.nation;render();};
+const marketLabels={energy:['エネルギー','ENERGY','B C / EU'],equipment:['半導体設備 II','EQUIPMENT II','B C / EQ'],equipmentIII:['半導体設備 III','EQUIPMENT III','B C / EQ'],compute:['計算サービス','COMPUTE','B C / CU'],other:['既存事業サービス','LEGACY SERVICES','B C / UNIT']};$('markets').innerHTML=Object.entries(marketLabels).map(([key,[label,en,unit]])=>`<div class="market-row"><div class="market-top"><strong>${label}</strong><span>${en}</span></div><div class="market-price">${num(world.prices[key],6)}<small>${unit}</small></div><div class="market-volume"><span>取引量 ${num(world.markets[key]?.volume||0,1)}</span><span>${world.markets[key]?.volume>0?'成立':'取引なし'}</span></div></div>`).join('');$('neutral-cash').textContent=num(cash(world.entities.NEUTRAL),0)+' B C';$('credit-cash').textContent=num(cash(world.entities.CREDIT),0)+' B C';const energy=sum(nations.map(n=>n.lastOutput.energyAllocated)),used=sum(nations.map(n=>n.lastOutput.energyUsed));const rate=world.turn?sum(nations.map(n=>n.energyFulfillment))/7:1;$('energy-rate').textContent=num(rate*100,1)+'%';$('energy-meter').style.width=Math.min(100,rate*100)+'%';
+renderChart();renderDetail();const events=world.chronicle.slice(-60).reverse();$('event-count').textContent=world.chronicle.length+' EVENTS';$('chronicle').innerHTML=events.length?events.map(e=>`<div class="chronicle-entry"><time>${date(e.turn)}</time><b>${esc(e.nation||'WORLD')}</b><span>${esc(e.text)}</span></div>`).join(''):'<p class="empty">まだ歴史は始まっていない。再生すると、この世界の出来事が記録されます。</p>';}
+function renderChart(){const initialValues=Object.fromEntries(initial.nations.map(n=>[n.id,n.cash+n.equipmentBook+n.otherAssets]));const max=Math.max(1,...Object.values(initialValues),...world.history.flatMap(h=>h.nations.map(n=>n.assets)));const W=760,H=180,left=48,right=12,top=12,bottom=22;const plotH=H-top-bottom,plotW=W-left-right;let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="七か国の実測総資産、開始から${world.turn}四半期"><title>National assets, B C</title>`;for(let i=0;i<4;i++){const y=top+i*plotH/3;svg+=`<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#2a3a49" stroke-dasharray="3 5"/><text x="${left-7}" y="${y+3}" fill="#7890a3" font-size="9" text-anchor="end">${num(max*(1-i/3),0)}</text>`;}for(const n of world.nations){const values=[initialValues[n.id],...world.history.map(h=>h.nations.find(x=>x.id===n.id).assets)];const path=values.map((v,i)=>`${i?'L':'M'}${left+i/Math.max(1,world.turn)*plotW},${top+plotH-v/max*plotH}`).join(' ');svg+=`<path d="${path}" fill="none" stroke="${n.color}" stroke-width="${selected===n.id?2.5:1.4}" opacity="${selected===n.id?1:.7}"/>`;}svg+=`<text x="${left}" y="${H-3}" fill="#7890a3" font-size="9">2080</text><text x="${W-right}" y="${H-3}" fill="#7890a3" font-size="9" text-anchor="end">${date(world.turn)}</text></svg>`;$('chart').innerHTML=svg;$('chart-key').innerHTML=world.nations.map(n=>`<span><i style="background:${n.color}"></i>${n.id}</span>`).join('');}
+function renderDetail(){const n=world.nations.find(n=>n.id===selected),e=world.entities[selected];$('detail-title').textContent=selected+' / 国家詳細';$('detail-status').textContent=n.distressed?'⚠ DISTRESSED':'○ OPERATING';$('detail-status').classList.toggle('bad',n.distressed);const stats=[['現金 / Cash',cash(e)],['負債 / Principal',debt(e)],['純資産 / Equity',equity(e)],['当期損益 / Profit',n.profit],['未払利息 / Interest arrears',arrears(e)],['延滞元本 / Past due',sum(world.loans.filter(l=>l.borrower===selected).map(l=>l.pastDue||0))]];$('detail').innerHTML=`<div class="detail-stats">${stats.map(([k,v])=>`<div><small>${k}</small><strong>${num(v,2)}</strong></div>`).join('')}</div><div class="genome">${['Risk','Research','Horizon','Liquidity','Openness','Autonomy','Expansion','Adaptability'].map((k,i)=>`<span>${k}<b>${n.genome[i]}</b></span>`).join('')}</div>`;
+for(const k of ['decisions','ledger','projects']){$('tab-'+k).classList.toggle('active',tab===k);$('tab-'+k).setAttribute('aria-selected',String(tab===k));}
+if(tab==='decisions'){const d=world.decisions.findLast(d=>d.id===selected);$('detail-content').innerHTML=d?`<p class="journal-summary">${date(d.turn)} · 現金 ${num(d.inputs.cash)} / 必須返済 ${num(d.inputs.mandatory)} / 運転費枠 ${num(d.operatingBudget)} / 予備資金 ${num(d.inputs.reserve)} B C<br>実行額：研究 ${num(d.executed.research||0)} / 設備 ${num(d.executed.capex||0)} / 追加返済 ${num(d.executed.extraRepay||0)} B C · 研究CU ${num(d.executed.researchCU||0,0)}</p><table><thead><tr><th>候補</th><th>予算</th><th>Score</th><th>Return / Research / Independence / Expansion / Risk</th><th>判断理由</th></tr></thead><tbody>${d.candidates.map(c=>`<tr><td>${actionNames[c.action]}</td><td>${num(c.cost,2)}</td><td>${num(c.score,3)}</td><td>${Object.values(c.terms).map(x=>num(x,3)).join(' / ')}</td><td class="${c.reason==='selected'?'good':''}">${esc(c.reason)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">最初の四半期を進めると、候補と採否の理由を確認できます。</p>';}
+if(tab==='ledger'){const entries=world.ledger.filter(t=>t.counterparties.includes(selected)).slice(-50).reverse();$('detail-content').innerHTML=entries.length?`<p class="journal-summary">直近50件。全仕訳はExport JSONに含まれます。</p><table><thead><tr><th>取引 ID</th><th>日付</th><th>内容</th><th>相手勘定</th><th>借方＋ / 貸方−</th></tr></thead><tbody>${entries.map(t=>`<tr><td>${esc(t.id)}</td><td>${date(t.turn)}</td><td>${esc(t.memo)}</td><td>${esc(t.counterparties.join(', '))}</td><td>${t.entries.filter(x=>x.entity===selected).map(x=>`${esc(x.account)} ${num(x.amount,4)}`).join(' / ')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">仕訳はまだありません。</p>';}
+if(tab==='projects'){const projects=world.projects.filter(p=>p.owner===selected);$('detail-content').innerHTML=`<p class="journal-summary">Gen I ${num(n.capacity.compute.I,0)} / Gen II ${num(n.capacity.compute.II,0)} / Gen III ${num(n.capacity.compute.III,0)} CU/Q<br>設備 ${num(n.capacity.equipment)} EQ/Q · 発電 ${num(n.capacity.energy)} EU/Q · 計算稼働率 ${num(n.utilization*100)}% · エネルギー充足 ${num(n.energyFulfillment*100)}%<br>研究 ${num(n.research.progress,2)} / 10 · ${esc(n.research.stage)} · Gen III ${n.research.unlocked?'設計解禁（導入には製造・購入が必要）':'未解禁'}</p><table><thead><tr><th>案件</th><th>用途</th><th>世代</th><th>数量</th><th>簿価</th><th>状態</th></tr></thead><tbody>${projects.slice(-40).reverse().map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.kind)}</td><td>${p.generation}</td><td>${num(p.quantity)}</td><td>${num(p.cost)}</td><td>${p.activated?'稼働':p.complete?'次期利用可':'建設中 '+p.remaining+' Q'}</td></tr>`).join('')}</tbody></table>`;}}
+$('play').onclick=()=>{if(playing)pause();else if(!failed&&world.turn<400){playing=true;$('play').textContent='Ⅱ 一時停止 / Pause';loop();}};$('step').onclick=()=>{pause();advance();};$('reset').onclick=()=>{const seed=Number($('seed').value);if(!Number.isInteger(seed)||seed<0||seed>4294967295){message('Seedは0〜4294967295の整数を入力してください。',true);return;}pause();if(!confirm('世界を2080 Q1に戻します。現在の進行をリセットしますか？'))return;world=createWorld({...initial,seed});failed=false;message('新しい観測を開始できます。');render();};
+$('save').onclick=()=>{const r=saveLocal(world);message(r.ok?'保存しました。':r.error,!r.ok);};$('load').onclick=()=>{pause();try{const saved=localStorage.getItem('filwen-aws-v1');if(!saved)throw Error('保存データがありません。');world=decode(saved,initial);failed=false;$('seed').value=world.seed;render();message('保存した世界を復元しました。');}catch(e){message(e.message,true);}};
+$('export').onclick=()=>{const blob=new Blob([encode(world)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`FILWEN-AWS-seed${world.seed}-Q${world.turn}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('世界の状態・全仕訳・意思決定記録を出力しました。');};$('import').onclick=()=>{pause();$('file').click();};$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{if(f.size>100_000_000)throw Error('ファイルが大きすぎます。');const next=decode(await f.text(),initial);world=next;failed=false;$('seed').value=world.seed;render();message('検証済みの世界を読み込みました。');}catch(e){message(e.message,true);}$('file').value='';};for(const k of ['decisions','ledger','projects'])$('tab-'+k).onclick=()=>{tab=k;renderDetail();};window.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','SELECT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();$('play').click();}});render();message('');
+
+})();
+})();</script></body></html>
